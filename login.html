@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#060403">
+<meta name="robots" content="noindex">
+<title>Entrar · Terapeuta de Sucesso · Jorge Pimenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+:root { --gold: #C4A24E; --gold-soft: #D9B864; --ink: #060403; --card: rgba(16,12,8,.78); --line: rgba(196,162,78,.28); --txt: #F3EEE4; --txt2: rgba(243,238,228,.68); --ease: cubic-bezier(.22,1,.36,1); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--ink); color: var(--txt); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.bg { position: fixed; inset: 0; z-index: 0; }
+.bg img { width: 100%; height: 100%; object-fit: cover; object-position: 78% center; }
+.bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,4,3,.96) 0%, rgba(6,4,3,.82) 38%, rgba(6,4,3,.2) 72%), linear-gradient(0deg, rgba(6,4,3,.6), transparent 40%); }
+main { position: relative; z-index: 1; min-height: 100%; display: flex; align-items: center; padding: 32px clamp(20px, 6vw, 96px); }
+.card { width: min(420px, 100%); padding: 36px 32px 28px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); box-shadow: 0 40px 100px rgba(0,0,0,.55), 0 0 60px rgba(196,162,78,.12); animation: in .8s var(--ease) both; }
+@keyframes in { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+.logo { height: 56px; width: auto; display: block; margin-bottom: 22px; }
+.eyebrow { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border: 1px solid rgba(196,162,78,.55); border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-soft); }
+h1 { margin: 14px 0 6px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+h1 strong { color: var(--gold-soft); font-weight: 800; }
+.sub { margin: 0 0 24px; font-size: 15px; line-height: 1.55; color: var(--txt2); }
+label { display: grid; gap: 8px; margin-bottom: 16px; font-size: 13px; font-weight: 600; color: var(--txt2); }
+input { height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.35); color: var(--txt); font: inherit; font-size: 16px; outline: none; transition: border-color .2s, box-shadow .2s; }
+input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196,162,78,.18); }
+.pw { position: relative; }
+.pw input { width: 100%; padding-right: 64px; }
+.pw button { position: absolute; right: 6px; top: 6px; height: 40px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--txt2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pw button:hover { color: var(--txt); background: rgba(255,255,255,.06); }
+.btn { width: 100%; height: 54px; margin-top: 6px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #A9862F 0%, #C4A24E 100%); color: #0B0B0B; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(196,162,78,.34); transition: filter .15s, transform .15s; }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .6; cursor: wait; }
+[hidden] { display: none !important; }
+.erro { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(248,113,113,.45); background: rgba(248,113,113,.1); color: #FCA5A5; font-size: 14px; line-height: 1.45; }
+.ajuda { margin: 20px 0 0; font-size: 13px; line-height: 1.5; color: var(--txt2); text-align: center; }
+.ajuda b { color: var(--txt); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .bg img { object-position: 82% top; }
+  .bg::after { background: linear-gradient(0deg, rgba(6,4,3,.98) 45%, rgba(6,4,3,.55) 75%, rgba(6,4,3,.25) 100%); }
+  main { align-items: flex-end; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .card { padding: 28px 22px 22px; }
+  h1 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><img src="./img/hero-jorge-v2.webp" alt=""></div>
+<main>
+  <form class="card" id="form" autocomplete="on" novalidate>
+    <img class="logo" src="./img/logo-isotipo-dourado.webp" alt="Jorge Pimenta">
+    <span class="eyebrow">Área de membros</span>
+    <h1>Do consultório à <strong>liberdade financeira.</strong></h1>
+    <p class="sub">Entre com o e-mail e a senha que você recebeu.</p>
+    <div class="erro" id="erro" role="alert" hidden></div>
+    <label>E-mail
+      <input type="email" name="email" id="email" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="seuemail@exemplo.com">
+    </label>
+    <label>Senha
+      <span class="pw"><input type="password" name="senha" id="senha" required autocomplete="current-password" placeholder="Sua senha"><button type="button" onclick="const i=document.getElementById('senha');const v=i.type==='password';i.type=v?'text':'password';this.textContent=v?'Ocultar':'Mostrar'">Mostrar</button></span>
+    </label>
+    <button class="btn" id="btn" type="submit">Entrar</button>
+    <p class="ajuda">Esqueceu a senha? Fale com o suporte<br><b>contato@jorgepimenta.com.br</b></p>
+  </form>
+</main>
+<script src="./supabase-config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const volta = () => { let h = ''; try { h = sessionStorage.getItem('jp_volta') || ''; sessionStorage.removeItem('jp_volta'); } catch (e) {} return './' + h; };
+// já está logado? vai direto para a área
+(async () => { let t = ''; try { t = localStorage.getItem('jp_token') || ''; } catch (e) {}
+  if (t) { try { const r = await SUPA.rpc('sessao', { p_token: t }); if (r && r.ok) location.replace(volta()); } catch (e) {} } })();
+function erro(msg) { const e = $('erro'); e.textContent = msg; e.hidden = !msg; }
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const email = $('email').value.trim(), senha = $('senha').value;
+  if (!email || !senha) return erro('Preencha o e-mail e a senha.');
+  $('btn').disabled = true; $('btn').textContent = 'Entrando…'; erro('');
+  try {
+    const r = await SUPA.rpc('entrar', { p_email: email, p_senha: senha });
+    if (r && r.ok) { try { localStorage.setItem('jp_token', r.token); } catch (e) {} location.replace(volta()); return; }
+    const min = r && r.minutos;
+    erro(r && r.erro === 'bloqueou' ? 'Você errou 3 vezes. Por segurança, o acesso ficou bloqueado por 5 minutos.'
+       : r && r.erro === 'bloqueado' ? `Muitas tentativas erradas. Tente de novo em ${min} minuto${min > 1 ? 's' : ''}.`
+       : 'E-mail ou senha incorretos.');
+    $('senha').value = ''; $('senha').focus();
+  } catch (e) { erro('Não foi possível conectar agora. Confira sua internet e tente de novo.'); }
+  $('btn').disabled = false; $('btn').textContent = 'Entrar';
+});
+</script>
+</body>
+</html>

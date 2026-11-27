@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0806">
+<title>Painel de alunos · Área de membros Jorge Pimenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+:root { --gold: #C4A24E; --gold-soft: #D9B864; --ink: #0A0806; --card: #14100B; --card2: #1B160F; --line: rgba(196,162,78,.22); --txt: #F3EEE4; --txt2: rgba(243,238,228,.66); --txt3: rgba(243,238,228,.45); --ok: #86EFAC; --bad: #FCA5A5; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(60% 40% at 50% 0%, rgba(196,162,78,.12), transparent 70%), var(--ink); color: var(--txt); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+input { height: 48px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--line); background: rgba(0,0,0,.35); color: var(--txt); font: inherit; font-size: 15px; outline: none; width: 100%; min-width: 0; }
+input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196,162,78,.16); }
+.btn { width: 100%; height: 50px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #A9862F, #C4A24E); color: #0B0B0B; font-size: 15px; font-weight: 700; }
+.btn:hover { filter: brightness(1.08); } .btn:disabled { opacity: .6; cursor: wait; }
+.ghost { height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--txt); font-size: 14px; font-weight: 600; }
+.ghost:hover { border-color: var(--gold); }
+.erro, .ok { padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+.erro { border: 1px solid rgba(248,113,113,.45); background: rgba(248,113,113,.1); color: var(--bad); }
+.ok { border: 1px solid rgba(74,222,128,.4); background: rgba(74,222,128,.08); color: var(--ok); }
+
+/* login do painel */
+#telaLogin { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+#telaLogin form { width: min(400px, 100%); padding: 32px 28px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.5); display: grid; gap: 14px; }
+.logo { height: 44px; display: block; }
+.eyebrow { justify-self: start; display: inline-flex; height: 24px; align-items: center; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(196,162,78,.5); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-soft); }
+#telaLogin h1 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+#telaLogin p { margin: 0 0 6px; font-size: 14px; color: var(--txt2); line-height: 1.5; }
+
+/* painel */
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; height: 68px; padding: 0 clamp(16px, 4vw, 48px); background: rgba(10,8,6,.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+header img { height: 38px; }
+header b { font-size: 15px; } header span { font-size: 12px; color: var(--txt3); letter-spacing: .1em; text-transform: uppercase; }
+header .ghost { margin-left: auto; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 64px; display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+.box { padding: 24px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+h2 { margin: 0 0 4px; font-size: 18px; letter-spacing: -.01em; }
+.box > p { margin: 0 0 20px; font-size: 14px; color: var(--txt2); }
+label { display: grid; gap: 7px; margin-bottom: 14px; font-size: 13px; font-weight: 600; color: var(--txt2); min-width: 0; }
+label small { font-weight: 500; color: var(--txt3); }
+.row { display: flex; gap: 8px; min-width: 0; }
+.gen { flex: none; height: 48px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--card2); color: var(--gold-soft); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.gen:hover { filter: brightness(1.15); }
+#avisoCad { margin-bottom: 14px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.head small { font-size: 13px; color: var(--txt3); }
+.busca { margin-bottom: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--txt3); border-bottom: 1px solid var(--line); }
+td { padding: 12px; border-bottom: 1px solid rgba(196,162,78,.1); color: var(--txt2); vertical-align: middle; }
+td .data { display: block; margin-top: 2px; font-size: 12px; color: var(--txt3); }
+td.mail { overflow-wrap: anywhere; }
+td b { color: var(--txt); font-weight: 600; }
+td.acoes { text-align: right; white-space: nowrap; width: 1%; }
+.vazio { text-align: center; padding: 32px 12px; color: var(--txt3); }
+.mini { height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--txt); font-size: 13px; font-weight: 600; }
+.mini:hover { border-color: var(--gold); }
+.mini.rm { border-color: rgba(248,113,113,.4); color: var(--bad); margin-left: 6px; }
+.mini.rm:hover { background: rgba(248,113,113,.12); }
+
+/* mensagem para enviar ao aluno */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
+.modal-card { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 26px; border-radius: 22px; background: var(--card); border: 1px solid rgba(196,162,78,.4); box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 60px rgba(196,162,78,.12); }
+.modal-card h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.02em; }
+.modal-card > p { margin: 0 0 16px; font-size: 14px; color: var(--txt2); line-height: 1.5; }
+.dados { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; padding: 16px; margin-bottom: 14px; border-radius: 14px; background: rgba(0,0,0,.35); border: 1px solid var(--line); font-size: 14px; }
+.dados span { color: var(--txt3); } .dados b { font-weight: 600; word-break: break-all; }
+.dados .senha { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 16px; color: var(--gold-soft); letter-spacing: .04em; }
+textarea { width: 100%; min-height: 168px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.35); color: var(--txt); font: inherit; font-size: 14px; line-height: 1.55; resize: vertical; outline: none; }
+.acoes-msg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.acoes-msg a, .acoes-msg button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.zap { background: #1FA855; color: #fff; border: 0; }
+.zap:hover { filter: brightness(1.08); }
+.copiar { background: linear-gradient(135deg, #A9862F, #C4A24E); color: #0B0B0B; border: 0; }
+.fechar { width: 100%; margin-top: 10px; }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 16px); padding: 12px 18px; border-radius: 999px; background: var(--card2); border: 1px solid rgba(196,162,78,.5); color: var(--txt); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 14px 0; border-bottom: 1px solid rgba(196,162,78,.1); }
+  td { padding: 0; border: 0; }
+  td.acoes { text-align: left; padding-top: 8px; }
+  header span { display: none; }
+}
+@media (max-width: 420px) { .acoes-msg { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN DO PAINEL ── -->
+<section id="telaLogin" hidden>
+  <form id="formLogin" autocomplete="on">
+    <img class="logo" src="./img/logo-isotipo-dourado.webp" alt="">
+    <span class="eyebrow">Equipe Magna</span>
+    <h1>Painel de alunos</h1>
+    <p>Área restrita. Digite a senha de administrador.</p>
+    <div class="erro" id="erroLogin" role="alert" hidden></div>
+    <input type="password" id="senhaAdmin" required autocomplete="current-password" placeholder="Senha do painel" aria-label="Senha do painel">
+    <button class="btn" id="btnLogin" type="submit">Entrar no painel</button>
+  </form>
+</section>
+
+<!-- ── PAINEL ── -->
+<section id="telaPainel" hidden>
+  <header>
+    <img src="./img/logo-isotipo-dourado.webp" alt="">
+    <div><b>Painel de alunos</b><br><span>Equipe Magna · Jorge Pimenta</span></div>
+    <button class="ghost" type="button" onclick="sairPainel()">Sair</button>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>Cadastrar aluno</h2>
+      <p>Depois de cadastrar, aparece a mensagem pronta para enviar ao aluno.</p>
+      <div id="avisoCad" hidden></div>
+      <form id="formCad" autocomplete="off" novalidate>
+        <label>Nome<input id="cNome" required maxlength="80" placeholder="Nome completo"></label>
+        <label>E-mail<input id="cEmail" type="email" required maxlength="120" placeholder="aluno@exemplo.com" autocapitalize="none" spellcheck="false"></label>
+        <label>WhatsApp <small>(opcional, só para abrir a conversa)</small><input id="cZap" type="tel" inputmode="tel" placeholder="(11) 98765-4321"></label>
+        <label>Senha
+          <span class="row"><input id="cSenha" required minlength="6" maxlength="200" placeholder="Mínimo 6 caracteres" autocomplete="new-password" spellcheck="false"><button class="gen" type="button" onclick="$('cSenha').value = gerarSenha()">Gerar outra</button></span>
+        </label>
+        <button class="btn" id="btnCad" type="submit">Cadastrar aluno</button>
+      </form>
+    </section>
+    <section class="box">
+      <div class="head"><h2>Alunos cadastrados</h2><small id="total"></small></div>
+      <input class="busca" type="search" id="busca" placeholder="Buscar por nome ou e-mail" aria-label="Buscar aluno">
+      <table>
+        <thead><tr><th>Aluno</th><th>E-mail</th><th></th></tr></thead>
+        <tbody id="lista"><tr><td colspan="3" class="vazio">Carregando…</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ── MENSAGEM PARA O ALUNO ── -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo" hidden>
+  <div class="modal-card">
+    <h3 id="mTitulo">Acesso criado</h3>
+    <p>Envie estes dados para o aluno. A senha não aparece de novo depois que você fechar esta janela.</p>
+    <div class="dados"><span>Aluno</span><b id="mNome"></b><span>E-mail</span><b id="mEmail"></b><span>Senha</span><b class="senha" id="mSenha"></b></div>
+    <textarea id="mTexto" aria-label="Mensagem para o aluno"></textarea>
+    <div class="acoes-msg">
+      <button class="copiar" type="button" onclick="copiar()">Copiar mensagem</button>
+      <a class="zap" id="mZap" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+    </div>
+    <button class="ghost fechar" type="button" onclick="fecharModal()">Fechar</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="./supabase-config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LINK_AREA = new URL('./', location.href).href;
+const KEY = 'jp_admin';
+let token = ''; try { token = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+let alunos = [];
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+function gerarSenha() {
+  const letras = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const n = new Uint32Array(10); crypto.getRandomValues(n);
+  return Array.from(n, x => letras[x % letras.length]).join('');
+}
+function aviso(el, tipo, msg) { el.className = tipo; el.textContent = msg; el.hidden = !msg; }
+function mostrar(tela) { $('telaLogin').hidden = tela !== 'login'; $('telaPainel').hidden = tela !== 'painel'; }
+function sessaoCaiu() { try { sessionStorage.removeItem(KEY); } catch (e) {} token = ''; mostrar('login'); aviso($('erroLogin'), 'erro', 'Sua sessão expirou. Entre de novo.'); }
+async function chamar(fn, args) {
+  const r = await SUPA.rpc(fn, { p_token: token, ...args });
+  if (r && r.erro === 'sessao') { sessaoCaiu(); throw new Error('sessao'); }
+  return r;
+}
+
+/* ── login do painel */
+$('formLogin').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const b = $('btnLogin'); b.disabled = true; b.textContent = 'Entrando…'; aviso($('erroLogin'), 'erro', '');
+  try {
+    const r = await SUPA.rpc('admin_entrar', { p_senha: $('senhaAdmin').value });
+    if (r && r.ok) { token = r.token; try { sessionStorage.setItem(KEY, token); } catch (e) {} $('senhaAdmin').value = ''; abrirPainel(); }
+    else aviso($('erroLogin'), 'erro', r && r.erro === 'bloqueou' ? 'Senha errada 3 vezes. Painel bloqueado por 5 minutos.' : r && r.erro === 'bloqueado' ? `Muitas tentativas erradas. Tente de novo em ${r.minutos} minuto${r.minutos > 1 ? 's' : ''}.` : 'Senha incorreta.');
+  } catch (e) { aviso($('erroLogin'), 'erro', 'Não foi possível conectar. Tente de novo.'); }
+  b.disabled = false; b.textContent = 'Entrar no painel';
+});
+async function sairPainel() { try { await SUPA.rpc('admin_sair', { p_token: token }); } catch (e) {} try { sessionStorage.removeItem(KEY); } catch (e) {} token = ''; mostrar('login'); }
+
+/* ── lista */
+async function abrirPainel() { mostrar('painel'); $('cSenha').value = gerarSenha(); await carregar(); }
+async function carregar() {
+  try { const r = await chamar('admin_alunos'); alunos = (r && r.alunos) || []; desenhar(); }
+  catch (e) { if (e.message !== 'sessao') $('lista').innerHTML = '<tr><td colspan="3" class="vazio">Não foi possível carregar a lista. Recarregue a página.</td></tr>'; }
+}
+function desenhar() {
+  const t = $('busca').value.trim().toLowerCase();
+  const vis = alunos.filter(a => !t || (a.nome + ' ' + a.email).toLowerCase().includes(t));
+  $('total').textContent = `${alunos.length} ${alunos.length === 1 ? 'aluno' : 'alunos'}`;
+  $('lista').innerHTML = vis.length ? vis.map(a => `<tr>
+      <td><b>${esc(a.nome)}</b><small class="data">desde ${new Date(a.criado_em).toLocaleDateString('pt-BR')}</small></td><td class="mail">${esc(a.email)}</td>
+      <td class="acoes"><button class="mini" type="button" onclick="novaSenha('${a.id}')">Nova senha</button><button class="mini rm" type="button" onclick="remover('${a.id}')">Remover</button></td></tr>`).join('')
+    : `<tr><td colspan="3" class="vazio">${alunos.length ? 'Nenhum aluno encontrado.' : 'Nenhum aluno cadastrado ainda.'}</td></tr>`;
+}
+$('busca').addEventListener('input', desenhar);
+
+/* ── cadastrar */
+const ERROS = { nome: 'Preencha o nome do aluno.', email: 'Esse e-mail não parece válido.', senha: 'A senha precisa ter pelo menos 6 caracteres.', duplicado: 'Já existe um aluno com esse e-mail.' };
+$('formCad').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const nome = $('cNome').value, email = $('cEmail').value, senha = $('cSenha').value, zap = $('cZap').value;
+  const b = $('btnCad'); b.disabled = true; b.textContent = 'Cadastrando…'; aviso($('avisoCad'), 'erro', '');
+  try {
+    const r = await chamar('admin_criar', { p_nome: nome, p_email: email, p_senha: senha });
+    if (r && r.ok) {
+      $('formCad').reset(); $('cSenha').value = gerarSenha();
+      aviso($('avisoCad'), 'ok', `${r.nome} foi cadastrado(a).`);
+      abrirModal('Acesso criado', r.nome, r.email, senha, zap);
+      carregar();
+    } else aviso($('avisoCad'), 'erro', ERROS[r && r.erro] || 'Não foi possível cadastrar.');
+  } catch (e) { if (e.message !== 'sessao') aviso($('avisoCad'), 'erro', 'Não foi possível conectar. Tente de novo.'); }
+  b.disabled = false; b.textContent = 'Cadastrar aluno';
+});
+
+/* ── nova senha e remover */
+async function novaSenha(id) {
+  const a = alunos.find(x => x.id === id); if (!a) return;
+  if (!confirm(`Gerar uma senha nova para ${a.nome}? A senha antiga deixa de funcionar na hora.`)) return;
+  const senha = gerarSenha();
+  try { const r = await chamar('admin_nova_senha', { p_id: id, p_senha: senha }); if (r && r.ok) abrirModal('Senha nova criada', r.nome, r.email, senha, ''); else toast('Não foi possível trocar a senha.'); }
+  catch (e) { if (e.message !== 'sessao') toast('Não foi possível conectar.'); }
+}
+async function remover(id) {
+  const a = alunos.find(x => x.id === id); if (!a) return;
+  if (!confirm(`Remover ${a.nome}? O acesso cai na hora.`)) return;
+  try { const r = await chamar('admin_remover', { p_id: id }); if (r && r.ok) { toast(`${r.nome} foi removido(a).`); carregar(); } else toast('Não foi possível remover.'); }
+  catch (e) { if (e.message !== 'sessao') toast('Não foi possível conectar.'); }
+}
+
+/* ── mensagem pronta */
+function abrirModal(titulo, nome, email, senha, zap) {
+  const primeiro = String(nome).trim().split(/\s+/)[0];
+  const texto = `Olá, ${primeiro}! Seu acesso à área de membros Terapeuta de Sucesso, do Jorge Pimenta, está liberado.\n\nAcesse: ${LINK_AREA}\nE-mail: ${email}\nSenha: ${senha}\n\nGuarde esta mensagem. Qualquer dúvida, é só chamar por aqui.`;
+  $('mTitulo').textContent = titulo; $('mNome').textContent = nome; $('mEmail').textContent = email; $('mSenha').textContent = senha; $('mTexto').value = texto;
+  const num = String(zap || '').replace(/\D/g, '');
+  const fone = num ? (num.length <= 11 ? '55' + num : num) : '';
+  $('mZap').href = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(texto);
+  $('modal').hidden = false;
+}
+function fecharModal() { $('modal').hidden = true; $('mTexto').value = ''; $('mSenha').textContent = ''; }
+async function copiar() {
+  try { await navigator.clipboard.writeText($('mTexto').value); toast('Mensagem copiada'); }
+  catch (e) { $('mTexto').select(); document.execCommand('copy'); toast('Mensagem copiada'); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) fecharModal(); });
+
+/* ── início */
+if (token) abrirPainel(); else mostrar('login');
+</script>
+</body>
+</html>

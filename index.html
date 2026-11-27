@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="carregando">
 <head>
 <meta charset="UTF-8">
 <script>if(!/\/$|\.html?$/.test(location.pathname))history.replaceState(null,"",location.pathname+"/"+location.search+location.hash)</script>
@@ -916,9 +916,28 @@ html[data-theme="light"] .hero-photo-wrap { box-shadow: 0 24px 64px rgba(var(--a
 }
 /* seções sempre com a altura real: a rolagem pelo menu cai no lugar certo */
 .sec { content-visibility: visible; }
+/* carrossel 3D não deixa a página arrastar para o lado no celular */
+html, body { overflow-x: clip; }
+/* enquanto confere o login */
+html.carregando .topbar, html.carregando main, html.carregando .footer, html.carregando .tabbar { visibility: hidden; }
+.boot-msg { position: fixed; inset: 0; z-index: 500; display: grid; place-content: center; justify-items: center; gap: 16px; background: #060403; color: rgba(243,238,228,.75); font: 500 15px/1.6 Inter, system-ui, sans-serif; text-align: center; }
+.boot-msg button { margin-top: 12px; height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: linear-gradient(135deg,#A9862F,#C4A24E); color: #0B0B0B; font: 700 14px Inter, sans-serif; cursor: pointer; }
+.boot-spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(196,162,78,.2); border-top-color: #C4A24E; animation: bootspin .8s linear infinite; }
+@keyframes bootspin { to { transform: rotate(360deg); } }
+/* boas-vindas do aluno no cabeçalho */
+.hello { font-size: 14px; color: var(--text-secondary); white-space: nowrap; margin-right: 4px; }
+.hello b { color: var(--text-primary); font-weight: 600; }
+@media (max-width: 860px) { .top-actions { gap: 0; } .topbar { gap: 8px; } }
+@media (max-width: 560px) {
+  .hello { display: flex; flex-direction: column; font-size: 11px; line-height: 1.2; margin-right: 2px; }
+  .hello b { font-size: 14px; max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
+  #themeBtn { display: none; }
+  .brand img { height: 38px; }
+}
 </style>
 </head>
 <body>
+<div id="bootMsg" class="boot-msg" role="status"><span class="boot-spin" aria-hidden="true"></span>Carregando sua área…</div>
 
 <header class="topbar" id="topbar"></header>
 <main>
@@ -1003,10 +1022,11 @@ html[data-theme="light"] .hero-photo-wrap { box-shadow: 0 24px 64px rgba(var(--a
   <symbol id="i-mute" viewBox="0 0 24 24"><polygon points="11,5 6,9 3,9 3,15 6,15 11,19"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 14l4.5-4.5"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/><path d="M6 12.5h1.5M12 6.5V8M16.5 12.5H18"/></symbol>
   <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.2A8 8 0 1 1 21 12z"/></symbol>
 </svg>
 
-<script>
+<script type="text/plain" id="app">
 /*CFG_START*/
 const CFG = {
   "brand": {"accent": "#C4A24E"},
@@ -1027,11 +1047,6 @@ const CFG = {
     "ctaPrimary": {"label": "Continuar assistindo"},
     "ctaSecondary": {"label": "Ver todos os módulos", "href": "#modulos"}
   },
-  "start": {"tag": "Comece por aqui", "title": "Aula 01", "sub": "Primeiros passos", "cover": "./img/capa-posicionamento.webp", "video": "https://youtu.be/s3g6kma-S7c", "desc": "A primeira aula da sua jornada. Assista antes de seguir para os módulos."},
-  "course": {"title": "Comece por aqui", "navLabel": "Aulas", "modules": [
-    {"n": 1, "title": "Primeiros passos", "cover": "./img/capa-posicionamento.webp", "lessons": [["https://youtu.be/s3g6kma-S7c", "Aula 01"]]}
-  ]},
-  "access": {"password": "pimenta2026"},
   "journey": {
     "title": "Todos os Módulos",
     "modules": [
@@ -1044,9 +1059,6 @@ const CFG = {
       {"slug": "bonus-whatsapp", "cover": "./img/bonus-whatsapp.webp", "n": 7, "badge": "Bônus", "title": "Scripts de WhatsApp que Convertem", "lessons": 0, "progress": 0, "desc": "Modelos prontos de mensagens para o WhatsApp que transformam interessados em pacientes agendados."}
     ]
   },
-  "ebooks": [
-    {"cover": "./img/ebook-script-de-vendas-v1.webp", "tag": "E-book", "title": "Script de Vendas para Terapeutas", "sub": "Scripts magnéticos · 17 capítulos · 57 páginas", "desc": "Scripts prontos para abordar, quebrar objeções e fechar pacotes de terapia pelo WhatsApp, do primeiro contato ao fechamento.", "pdf": "./ebooks/script-de-vendas-para-terapeutas-v1.pdf"}
-  ],
   "materials": [],
   "footer": {
     "copy": "Terapeuta de Sucesso © 2026",
@@ -1056,6 +1068,9 @@ const CFG = {
   "publicUrl": "https://jorgempimentajr.github.io/area-de-membros/"
 };
 /*CFG_END*/
+Object.assign(CFG, window.__CONTEUDO || {});   // aulas e e-books: chegam do Supabase só depois do login
+const ALUNO = window.__ALUNO || null;
+if (ALUNO) CFG.site.initial = (ALUNO.nome || "A").trim()[0];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1091,14 +1106,14 @@ applyBrand(CFG.brand.accent);
 
 /* ═══ MEMÓRIA DO ALUNO (só neste aparelho): último visto, já visto e favoritos ═══ */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KEY = 'zc:' + location.pathname;
+const KEY = 'zc:' + location.pathname + (ALUNO ? ':' + ALUNO.email : '');
 let mem = {};
 try { mem = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 mem.fav = mem.fav || []; mem.seen = mem.seen || []; mem.prog = mem.prog || {}; mem.done = mem.done || [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
 const kL = (i, k) => `c${i}.${k}`, kM = i => `m${i}`;
 let modalKey = '';
-const initialOf = () => String((mem.name || CFG.site.initial || CFG.site.short || 'A').trim()[0] || 'A').toUpperCase();
+const initialOf = () => String((mem.name || (ALUNO && ALUNO.nome) || CFG.site.initial || CFG.site.short || 'A').trim()[0] || 'A').toUpperCase();
 const avatarInner = () => mem.avatar ? `<img src="${mem.avatar}" alt="">` : esc(initialOf());
 const hashKey = () => { const m = location.hash.match(/^#aula=([\w.]+)$/); return m ? m[1] : ''; };
 const baseUrl = () => String(CFG.publicUrl || (location.origin + location.pathname)).replace(/#.*$/, '');
@@ -1126,6 +1141,7 @@ $('#topbar').innerHTML = `
   </a>
   <nav class="nav" aria-label="Seções">${nav.map(([id, l]) => `<a href="#${id}" data-s="${id}" onclick="goSection('${id}', event)">${l}</a>`).join('')}<a href="#favoritos" data-s="favoritos" onclick="event.preventDefault();toggleFavs()">${ic('heart')}Favoritos<span class="cnt favcnt" style="display:none">0</span></a></nav>
   <div class="top-actions">
+    ${ALUNO ? `<span class="hello"><span>Bem-vindo,</span> <b>${esc(String(ALUNO.nome).trim().split(/\s+/)[0])}</b></span>` : ''}
     <button class="icon-btn home-btn" id="homeBtn" onclick="goHome()" aria-label="Início: volta ao topo; no topo, atualiza a página" title="Início">${ic('home')}</button>
     <label class="search" id="search">
       <button type="button" aria-label="Buscar" onclick="openSearch()">${ic('search')}</button>
@@ -1133,6 +1149,7 @@ $('#topbar').innerHTML = `
     </label>
     <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Alternar tema">${ic('moon')}</button>
     <button class="avatar${mem.avatar ? '' : ' hint'}" id="avatarBtn" aria-label="Meu perfil: trocar foto" title="Toque para colocar a sua foto" onclick="openProfile()">${avatarInner()}</button>
+    ${ALUNO ? `<a class="icon-btn" href="./login.html" onclick="sairConta(event)" aria-label="Sair da conta" title="Sair">${ic('logout')}</a>` : ''}
   </div>`;
 
 /* hero (img+title = foto+cópia lado a lado; só img = fullbanner; sem img = clássico) */
@@ -1957,6 +1974,40 @@ if (!reduceMotion) {
   document.addEventListener('pointerout', e => { const a = e.target.closest && e.target.closest('.poster-art'); if (a) { a.style.removeProperty('--rx'); a.style.removeProperty('--ry'); } });
 }
 
+</script>
+<script src="./supabase-config.js"></script>
+<script>
+/* ═══ LOGIN POR ALUNO (Supabase): confere a sessão, busca o conteúdo protegido e só então monta a área ═══ */
+const TOKEN_KEY = 'jp_token';
+function irParaLogin() {
+  try { localStorage.removeItem(TOKEN_KEY); if (location.hash) sessionStorage.setItem('jp_volta', location.hash); } catch (e) {}
+  location.replace('./login.html');
+}
+async function sairConta(ev) {
+  if (ev) ev.preventDefault();
+  let tok = ''; try { tok = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+  try { if (tok) await SUPA.rpc('sair', { p_token: tok }); } catch (e) {}
+  try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  location.replace('./login.html');
+}
+(async function iniciar() {
+  let tok = ''; try { tok = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+  if (!tok) return irParaLogin();
+  let r;
+  try { r = await SUPA.rpc('sessao', { p_token: tok }); }
+  catch (e) {
+    document.getElementById('bootMsg').innerHTML = 'Não foi possível carregar sua área agora.<br><button onclick="location.reload()">Tentar de novo</button>';
+    return;
+  }
+  if (!r || !r.ok) return irParaLogin();
+  window.__ALUNO = { nome: r.nome, email: r.email };
+  window.__CONTEUDO = r.conteudo || {};
+  const app = document.createElement('script');
+  app.textContent = document.getElementById('app').textContent;
+  document.body.appendChild(app);
+  document.documentElement.classList.remove('carregando');
+  document.getElementById('bootMsg').remove();
+})();
 </script>
 </body>
 </html>
