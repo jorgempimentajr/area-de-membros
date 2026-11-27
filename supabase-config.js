@@ -3,7 +3,7 @@
    Ela não dá acesso à lista de alunos: tudo passa pelas funções protegidas do banco. */
 window.SUPA = {
   url: 'https://ndtnfivovipyeaczgimz.supabase.co',
-  key: 'COLE_A_CHAVE_PUBLICA_AQUI',
+  key: 'sb_publishable_PA15_dwDa077qdu9fMonew_gkQlXcLi',
   async rpc(fn, args) {
     const headers = { apikey: this.key, 'Content-Type': 'application/json' };
     if (this.key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + this.key;   // chave anon antiga (JWT)
