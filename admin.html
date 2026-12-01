@@ -102,9 +102,10 @@ textarea { width: 100%; min-height: 168px; padding: 14px; border-radius: 12px; b
     <img class="logo" src="./img/logo-isotipo-dourado.webp" alt="">
     <span class="eyebrow">Equipe Magna</span>
     <h1>Painel de alunos</h1>
-    <p>Área restrita. Digite a senha de administrador.</p>
+    <p>Área restrita da equipe. Entre com seu e-mail e senha de administrador.</p>
     <div class="erro" id="erroLogin" role="alert" hidden></div>
-    <input type="password" id="senhaAdmin" required autocomplete="current-password" placeholder="Senha do painel" aria-label="Senha do painel">
+    <input type="email" id="emailAdmin" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Seu e-mail" aria-label="E-mail do administrador">
+    <input type="password" id="senhaAdmin" required autocomplete="current-password" placeholder="Senha" aria-label="Senha do painel">
     <button class="btn" id="btnLogin" type="submit">Entrar no painel</button>
   </form>
 </section>
@@ -187,9 +188,12 @@ $('formLogin').addEventListener('submit', async ev => {
   ev.preventDefault();
   const b = $('btnLogin'); b.disabled = true; b.textContent = 'Entrando…'; aviso($('erroLogin'), 'erro', '');
   try {
-    const r = await SUPA.rpc('admin_entrar', { p_senha: $('senhaAdmin').value });
+    const email = $('emailAdmin').value.trim();
+    // com e-mail: login do administrador; sem e-mail: senha geral do painel
+    const r = email ? await SUPA.rpc('admin_entrar_email', { p_email: email, p_senha: $('senhaAdmin').value })
+                    : await SUPA.rpc('admin_entrar', { p_senha: $('senhaAdmin').value });
     if (r && r.ok) { token = r.token; try { sessionStorage.setItem(KEY, token); } catch (e) {} $('senhaAdmin').value = ''; abrirPainel(); }
-    else aviso($('erroLogin'), 'erro', r && r.erro === 'bloqueou' ? 'Senha errada 3 vezes. Painel bloqueado por 5 minutos.' : r && r.erro === 'bloqueado' ? `Muitas tentativas erradas. Tente de novo em ${r.minutos} minuto${r.minutos > 1 ? 's' : ''}.` : 'Senha incorreta.');
+    else aviso($('erroLogin'), 'erro', r && r.erro === 'bloqueou' ? 'Senha errada 3 vezes. Painel bloqueado por 5 minutos.' : r && r.erro === 'bloqueado' ? `Muitas tentativas erradas. Tente de novo em ${r.minutos} minuto${r.minutos > 1 ? 's' : ''}.` : (email ? 'E-mail ou senha incorretos.' : 'Senha incorreta.'));
   } catch (e) { aviso($('erroLogin'), 'erro', 'Não foi possível conectar. Tente de novo.'); }
   b.disabled = false; b.textContent = 'Entrar no painel';
 });
