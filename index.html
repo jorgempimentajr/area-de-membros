@@ -338,6 +338,8 @@ button.row { width: 100%; text-align: left; color: inherit; }
 .modal.open .modal-panel { transform: none; }
 .m-video { position: relative; aspect-ratio: 16 / 9; background: #02050A; display: grid; place-items: center; }
 .m-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gd-selo { position: absolute; top: 12px; right: 16px; width: 40px; height: 40px; display: grid; place-items: center; background: #0b0b0b; border-radius: 6px; }
+.gd-selo img { width: 26px; height: 26px; object-fit: contain; }
 .m-soon { display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--text-secondary); font-size: 15px; }
 .m-soon .row-ic { width: 64px; height: 64px; border-radius: 50%; }
 .m-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-default); background: rgba(var(--ink-rgb), .7); color: #fff; display: grid; place-items: center; }
@@ -1441,7 +1443,7 @@ function videoOf(v) {
   const vm = s.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vm) return { embed: `https://player.vimeo.com/video/${vm[1]}?autoplay=1`, thumb: '' };
   const gd = s.match(/drive\.google\.com\/(?:file\/d\/|(?:open|uc)\?(?:[^#]*&)?id=)([\w-]{20,})/);   // vídeo do Google Drive: toca no player do próprio Drive
-  if (gd) return { embed: `https://drive.google.com/file/d/${gd[1]}/preview`, thumb: `https://drive.google.com/thumbnail?id=${gd[1]}&sz=w640` };
+  if (gd) return { embed: `https://drive.google.com/file/d/${gd[1]}/preview?autoplay=1`, thumb: `https://drive.google.com/thumbnail?id=${gd[1]}&sz=w640` };
   return { embed: '', thumb: '' };
 }
 function lessonCard(key, name, thumb, label) {
@@ -1746,7 +1748,9 @@ function showModal(title, desc, embed, key = '', pdf = '', yt = '') {
   $('#mDesc').textContent = desc || 'Este conteúdo estará disponível em breve.';
   if (P) { P.destroy(); P = null; } clearInterval(tracker); clearInterval(uiT);
   const vm = (String(embed || '').match(/player\.vimeo\.com\/video\/(\d+)/) || [])[1];
-  if (yt || vm) playVideo(yt ? { yt } : { vm }, key); else $('#mVideo').innerHTML = embed
+  /* Google Drive: toca aqui dentro. O sandbox sem "popups" impede o vídeo de abrir o Drive/Meet em outra aba, e o selo cobre o botão de abrir fora */
+  if (/^https:\/\/drive\.google\.com\//.test(embed || '')) $('#mVideo').innerHTML = `<iframe src="${embed}" title="${esc(title)}" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen></iframe><span class="gd-selo" aria-hidden="true"><img src="./img/logo-isotipo-dourado.webp" alt=""></span>`;
+  else if (yt || vm) playVideo(yt ? { yt } : { vm }, key); else $('#mVideo').innerHTML = embed
     ? `<iframe src="${embed}" title="${esc(title)}" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`
     : `<div class="m-soon"><span class="row-ic">${ic('play')}</span>Conteúdo em breve</div>`;
   if (!embed) $('#mVideo').querySelector('.ic').style.cssText = 'fill:currentColor;stroke:none';
