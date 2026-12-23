@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Terapeuta de Sucesso · Visualização</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:#f8f6f1;color:#2a1f0c;text-align:center;padding:24px;box-sizing:border-box}</style>
+</head>
+<body>
+<p id="msg">Abrindo a área de membros…</p>
+<script src="./supabase-config.js"></script>
+<script>
+/* Link de visualização: entra com um acesso de visitante que vem depois do # no link.
+   Nenhum dado de acesso fica neste arquivo. Para cancelar o link, remova o aluno "Visitante" no painel. */
+(async () => {
+  const msg = t => { document.getElementById('msg').textContent = t; };
+  let email, senha;
+  try { [email, senha] = atob(location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/')).split('\n'); } catch (e) {}
+  if (!email || !senha) return msg('Este link está incompleto. Peça o link novamente.');
+  try {
+    const r = await SUPA.rpc('entrar', { p_email: email, p_senha: senha });
+    if (!r || !r.ok) return msg('Este link de visualização não está mais ativo.');
+    localStorage.setItem('jp_token', r.token);
+    location.replace('./index.html');
+  } catch (e) { msg('Não foi possível abrir agora. Confira sua internet e tente de novo.'); }
+})();
+</script>
+</body>
+</html>
