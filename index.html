@@ -338,6 +338,9 @@ button.row { width: 100%; text-align: left; color: inherit; }
 .modal.open .modal-panel { transform: none; }
 .m-video { position: relative; aspect-ratio: 16 / 9; background: #02050A; display: grid; place-items: center; }
 .m-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#modulos.buscando #grid { display: none; }
+#modulos.buscando #coursePanel { display: block; }
+#modulos.unico #coursePanel { margin-top: var(--s4); }
 .gd-selo { position: absolute; top: 12px; right: 16px; width: 40px; height: 40px; display: grid; place-items: center; background: #0b0b0b; border-radius: 6px; }
 .gd-selo img { width: 26px; height: 26px; object-fit: contain; }
 .m-soon { display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--text-secondary); font-size: 15px; }
@@ -1045,11 +1048,12 @@ const CFG = {
     "title": "Do consultório à",
     "bold": "liberdade financeira.",
     "desc": "O método que já ajudou dezenas de terapeutas a construírem negócios rentáveis sem abrir mão do propósito.",
-    "meta": ["6 módulos", "30+ horas de conteúdo", "100 terapeutas formados"],
+    "meta": ["7 módulos", "30+ horas de conteúdo", "100 terapeutas formados"],
     "ctaPrimary": {"label": "Continuar assistindo"},
     "ctaSecondary": {"label": "Ver todos os módulos", "href": "#modulos"}
   },
   "journey": {
+    "usarAulas": true,
     "title": "Todos os Módulos",
     "modules": [
       {"slug": "posicionamento", "cover": "./img/capa-posicionamento.webp", "n": 1, "title": "Posicionamento do Terapeuta Especialista", "lessons": 0, "progress": 0, "desc": "Aprenda a se posicionar como especialista no mercado e atrair os clientes certos para o seu consultório."},
@@ -1123,13 +1127,17 @@ const linkOf = key => baseUrl() + '#aula=' + key;
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
 
 /* ═══ DADOS DERIVADOS ═══ */
-const journey = CFG.journey?.modules || [];
 const course = CFG.course?.modules || [];
+/* "usarAulas": true → uma seção só: "Todos os Módulos" mostra os módulos com as aulas do banco, no lugar da lista fixa acima e da seção separada de aulas */
+const unico = !!CFG.journey?.usarAulas && course.length > 0;
+const journey = unico ? [] : (CFG.journey?.modules || []);
+const vitrine = unico ? course : journey;
 const totalLessons = journey.reduce((a, m) => a + (m.lessons || 0), 0);
 const doneLessons = journey.reduce((a, m) => a + Math.round((m.lessons || 0) * (m.progress || 0) / 100), 0);
 const nav = [['inicio', 'Início', 'home']];
-if (course.length) nav.push(['curso', CFG.course.navLabel || 'Curso', 'play']);
-if (journey.length) nav.push(['modulos', 'Módulos', 'grid']);
+if (course.length && !unico) nav.push(['curso', CFG.course.navLabel || 'Curso', 'play']);
+if (unico) { $('#modulos').insertBefore($('#coursePanel'), $('#empty')); $('#modulos').classList.add('unico'); }
+if (vitrine.length) nav.push(['modulos', 'Módulos', 'grid']);
 if ((CFG.materials || []).length) nav.push(['materiais', 'Materiais', 'file']);
 nav.push(['ebooks', 'Biblioteca', 'book']);
 if (CFG.results) nav.push(['resultados', 'Resultados', 'users']);
@@ -1147,7 +1155,7 @@ $('#topbar').innerHTML = `
     <button class="icon-btn home-btn" id="homeBtn" onclick="goHome()" aria-label="Início: volta ao topo; no topo, atualiza a página" title="Início">${ic('home')}</button>
     <label class="search" id="search">
       <button type="button" aria-label="Buscar" onclick="openSearch()">${ic('search')}</button>
-      <input id="q" type="search" placeholder="Buscar módulos" autocomplete="off" aria-label="Buscar módulos">
+      <input id="q" type="search" placeholder="Buscar aulas" autocomplete="off" aria-label="Buscar aulas">
     </label>
     <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Alternar tema">${ic('moon')}</button>
     <button class="avatar${mem.avatar ? '' : ' hint'}" id="avatarBtn" aria-label="Meu perfil: trocar foto" title="Toque para colocar a sua foto" onclick="openProfile()">${avatarInner()}</button>
@@ -1264,7 +1272,7 @@ function refreshState() {
   document.querySelectorAll('[data-key]').forEach(el => { el.classList.toggle('seen', isDone(el.dataset.key)); el.style.setProperty('--p', frac(el.dataset.key).toFixed(3)); });
   document.querySelectorAll('[data-fav]').forEach(el => el.classList.toggle('on', mem.fav.includes(el.dataset.fav)));
   document.querySelectorAll('.favcnt').forEach(el => { el.textContent = mem.fav.length; el.style.display = mem.fav.length ? '' : 'none'; });
-  course.forEach((m, i) => { const el = document.querySelector(`#courseGrid [data-c="${i}"]`); if (!el) return; const fr = m.lessons.reduce((a, _, k) => a + frac(kL(i, k)), 0) / m.lessons.length; el.style.setProperty('--p', fr.toFixed(3)); el.classList.toggle('seen', fr >= .9); });
+  course.forEach((m, i) => { const el = document.querySelector(`#courseGrid [data-c="${i}"], #grid [data-c="${i}"]`); if (!el) return; const fr = m.lessons.reduce((a, _, k) => a + frac(kL(i, k)), 0) / m.lessons.length; el.style.setProperty('--p', fr.toFixed(3)); el.classList.toggle('seen', fr >= .9); });
 }
 function toggleFav(key, ev) {
   if (ev) { ev.stopPropagation(); ev.preventDefault(); }
@@ -1342,18 +1350,20 @@ const lastInCourse = lastKey[0] === 'c', lastCourseModule = lastInCourse ? Numbe
 
 /* jornada */
 $('#journeyTitle').textContent = CFG.journey?.title || 'Sua jornada';
-$('#count').textContent = `${journey.length} módulos${totalLessons ? ` · ${totalLessons} aulas` : ''}`;
-const useFlow = journey.length >= 4;
+$('#count').textContent = `${vitrine.length} módulos${unico ? ` · ${nCourseLessons} aulas` : totalLessons ? ` · ${totalLessons} aulas` : ''}`;
+const useFlow = vitrine.length >= 4;
 let flowGo = () => {}, flowLayout = () => {};
-defer('modulos', lastKey && !lastInCourse ? 0 : 2, () => {
-  const cards = journey.map((m, i) => poster({ ...m, cap: [m.duration, m.lessons ? `${m.lessons} aulas` : ''].filter(Boolean) }, useFlow ? `flowTap(${i})` : `openItem('${kM(i)}')`, `data-f="${i}"`, 'Assistir', kM(i)));
+defer('modulos', unico || (lastKey && !lastInCourse) ? 0 : 2, () => {
+  if (unico) openCourse(lastCourseModule, true);
+  const cards = unico ? course.map((m, i) => poster({ ...m, cap: [`${m.lessons.length} ${m.lessons.length === 1 ? 'aula' : 'aulas'}`] }, useFlow ? `flowTap(${i})` : `openCourse(${i})`, `data-f="${i}" data-c="${i}"`, 'Ver aulas')) : journey.map((m, i) => poster({ ...m, cap: [m.duration, m.lessons ? `${m.lessons} aulas` : ''].filter(Boolean) }, useFlow ? `flowTap(${i})` : `openItem('${kM(i)}')`, `data-f="${i}"`, 'Assistir', kM(i)));
   if (!useFlow) { $('#grid').innerHTML = cards.join(''); return; }
   $('#grid').className = 'flowwrap';
   $('#grid').innerHTML = `<div class="flow" id="flow" role="region" aria-roledescription="carousel" aria-label="${esc(CFG.journey?.title || 'Módulos')}" tabindex="0">${cards.join('')}</div>
-    <div class="flow-ui"><button class="icon-btn flow-prev" id="flowPrev" aria-label="Módulo anterior">${ic('chev')}</button><div class="flow-dots" id="flowDots">${journey.map((m, i) => `<button aria-label="Ir ao módulo ${m.n}" data-d="${i}"><i></i></button>`).join('')}</div><button class="icon-btn flow-next" id="flowNext" aria-label="Próximo módulo">${ic('chev')}</button></div>`;
+    <div class="flow-ui"><button class="icon-btn flow-prev" id="flowPrev" aria-label="Módulo anterior">${ic('chev')}</button><div class="flow-dots" id="flowDots">${vitrine.map((m, i) => `<button aria-label="Ir ao módulo ${m.n}" data-d="${i}"><i></i></button>`).join('')}</div><button class="icon-btn flow-next" id="flowNext" aria-label="Próximo módulo">${ic('chev')}</button></div>`;
   initFlow();
+  if (unico && lastCourseModule) flowGo(lastCourseModule);   // abre no módulo que o aluno estava vendo
 });
-function flowTap(i) { const f = $('#flow'); if (f && f.dataset.drag === '1') return; if (i === flowGo.active) openItem(kM(i)); else flowGo(i); }
+function flowTap(i) { const f = $('#flow'); if (f && f.dataset.drag === '1') return; if (unico) { if (i !== flowGo.active) flowGo(i); if (i === flowGo.active || !isMob()) openCourse(i); return; } if (i === flowGo.active) openItem(kM(i)); else flowGo(i); }
 function initFlow() {
   const box = $('#flow'), els = [...box.children], dotsBox = $('#flowDots'), dots = [...dotsBox.children];
   const mq = matchMedia('(max-width: 860px)');
@@ -1367,7 +1377,7 @@ function initFlow() {
   const order = () => els.map((e, i) => i).filter(i => !els[i].classList.contains('hide'));
   const metrics = () => ({ fw: els[0].offsetWidth || 220, reach: 2 });
   vis = order(); p = Math.max(0, vis.indexOf(lastKey[0] === 'm' ? Number(lastKey.slice(1)) : 0));
-  const canAuto = () => !reduceMotion && !hover && onScreen && !dragging && !document.hidden && !$('#modal').classList.contains('open') && !document.body.classList.contains('favs');
+  const canAuto = () => !unico && !reduceMotion && !hover && onScreen && !dragging && !document.hidden && !$('#modal').classList.contains('open') && !document.body.classList.contains('favs');
 
   function render() {
     const m = vis.length; if (!m) return;
@@ -1385,7 +1395,7 @@ function initFlow() {
       e.toggleAttribute('data-h', ao > reach + .9); e.setAttribute('aria-hidden', ao > reach + .4 ? 'true' : 'false'); e.tabIndex = ao < .5 ? 0 : -1;
     });
     const a = vis[((Math.round(p) % m) + m) % m];
-    if (a !== activeIdx) { activeIdx = a; flowGo.active = a; dots.forEach((d, i) => d.classList.toggle('on', i === a)); restartAuto(); }
+    if (a !== activeIdx) { const troca = activeIdx >= 0; activeIdx = a; flowGo.active = a; if (unico && troca && !isMob()) openCourse(a, true); dots.forEach((d, i) => d.classList.toggle('on', i === a)); restartAuto(); }
   }
   function tick(now) {
     if (anim) { const tt = Math.min(1, (now - anim.t0) / anim.dur); p = anim.from + (anim.to - anim.from) * ease(tt); if (tt >= 1) { p = anim.to; anim = null; } }
@@ -1457,8 +1467,8 @@ function lessonCard(key, name, thumb, label) {
 let swapT;
 function openCourse(i, instant) {
   const m = course[i], panel = $('#coursePanel');
-  if (!instant && isMob()) { const k = m.lessons.findIndex((_, j) => !isDone(kL(i, j))); document.querySelectorAll('#courseGrid .poster').forEach((p, j) => p.classList.toggle('on', j === i)); openItem(kL(i, k < 0 ? 0 : k)); return; }
-  document.querySelectorAll('#courseGrid .poster').forEach((p, k) => p.classList.toggle('on', k === i));
+  if (!instant && isMob()) { const k = m.lessons.findIndex((_, j) => !isDone(kL(i, j))); document.querySelectorAll('#courseGrid .poster, #grid [data-c]').forEach((p, j) => p.classList.toggle('on', j === i)); openItem(kL(i, k < 0 ? 0 : k)); return; }
+  document.querySelectorAll('#courseGrid .poster, #grid [data-c]').forEach((p, k) => p.classList.toggle('on', k === i));
   const html = `
     <div class="panel-head"><b>Módulo ${m.n} · ${esc(m.title)}</b><span>${m.lessons.length} ${m.lessons.length === 1 ? 'vídeo' : 'aulas'}</span></div>
     <div class="lessons">${m.lessons.map(([v, name], k) => lessonCard(kL(i, k), name, videoOf(v).thumb, m.n === 0 ? 'Intro' : 'Aula ' + (k + 1))).join('')}</div>`;
@@ -1475,7 +1485,7 @@ function openCourse(i, instant) {
     swapT = setTimeout(() => { panel.style.height = ''; panel.classList.remove('morph'); }, 540);
   }, 230);
 }
-if (course.length) {
+if (course.length && !unico) {
   $('#courseTitle').textContent = CFG.course.title || 'Curso';
   $('#courseCount').textContent = `${course.length} módulos · ${course.reduce((a, m) => a + m.lessons.length, 0)} aulas`;
   defer('curso', lastKey && !lastInCourse ? 1 : 0, () => {
@@ -1777,10 +1787,24 @@ document.addEventListener('keydown', e => {
 });
 
 /* busca */
+function buscarAulas(texto) {
+  const norm = v => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const t = norm(texto.trim()), sec = $('#modulos'), panel = $('#coursePanel');
+  sec.classList.toggle('buscando', !!t);
+  if (!t) { openCourse(Math.max(0, flowGo.active ?? 0), true); flowLayout(); return; }
+  clearTimeout(swapT); panel.classList.remove('morph', 'out'); panel.style.height = '';
+  const achadas = course.flatMap((m, i) => m.lessons.map(([v, name], k) => ({ i, k, v, name, m }))).filter(x => norm(x.name + ' ' + x.m.title).includes(t));
+  panel.innerHTML = `<div class="panel-head"><b>Resultado da busca</b><span>${achadas.length} ${achadas.length === 1 ? 'aula' : 'aulas'}</span></div>` + (achadas.length
+    ? `<div class="lessons">${achadas.map(x => lessonCard(kL(x.i, x.k), x.name, videoOf(x.v).thumb, 'Módulo ' + x.m.n)).join('')}</div>`
+    : '<div class="empty on">Nenhuma aula encontrada para essa busca.</div>');
+  refreshState();
+  sec.scrollIntoView({ behavior: 'smooth' });
+}
 function openSearch() { $('#search').classList.add('open'); $('#q').focus(); }
 $('#q').addEventListener('blur', () => { if (!$('#q').value) $('#search').classList.remove('open'); });
 $('#q').addEventListener('input', e => {
   runTask('modulos');
+  if (unico) return buscarAulas(e.target.value);
   const t = e.target.value.trim().toLowerCase();
   let seen = 0;
   document.querySelectorAll('#grid .poster').forEach(p => { const ok = !t || p.dataset.t.includes(t); p.classList.toggle('hide', !ok); seen += ok; });
