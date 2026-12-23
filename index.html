@@ -1440,6 +1440,8 @@ function videoOf(v) {
   if (yt) return { embed: `https://www.youtube.com/embed/${yt[1]}?rel=0&autoplay=1`, thumb: `https://i.ytimg.com/vi/${yt[1]}/mqdefault.jpg`, yt: yt[1] };
   const vm = s.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vm) return { embed: `https://player.vimeo.com/video/${vm[1]}?autoplay=1`, thumb: '' };
+  const gd = s.match(/drive\.google\.com\/(?:file\/d\/|(?:open|uc)\?(?:[^#]*&)?id=)([\w-]{20,})/);   // vídeo do Google Drive: toca no player do próprio Drive
+  if (gd) return { embed: `https://drive.google.com/file/d/${gd[1]}/preview`, thumb: `https://drive.google.com/thumbnail?id=${gd[1]}&sz=w640` };
   return { embed: '', thumb: '' };
 }
 function lessonCard(key, name, thumb, label) {
